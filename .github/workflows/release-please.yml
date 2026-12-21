@@ -4,19 +4,30 @@ on:
   push:
     branches:
       - main
+
+# Nothing by default. Each job lists what it needs.
+permissions: {}
+
 jobs:
   create-release:
     runs-on: ubuntu-latest
+    # release-please runs on the GitHub App token, not GITHUB_TOKEN.
+    permissions: {}
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
-      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: get-token
         with:
           private-key: ${{ secrets.TOKENS_PRIVATE_KEY }}
           app-id: ${{ secrets.TOKENS_APP_ID }}
+          # Limit the app token to what release-please calls: release, tag and
+          # branch (contents), the release PR (pull-requests), labels (issues).
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
 
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           token: ${{ steps.get-token.outputs.token }}
@@ -26,18 +37,24 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read # needed by actions/checkout
     needs: create-release
     if: ${{ needs.create-release.outputs.release_created }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
           registry-url: "https://registry.npmjs.org"
+
+      # Node 24 bundles npm 11. Corepack swaps in the npm that package.json's
+      # packageManager field pins, after checking its hash.
+      - name: Use the pinned npm
+        run: corepack enable npm
 
       - name: Install dependencies
         run: npm ci --no-audit
