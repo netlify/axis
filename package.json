@@ -6,11 +6,15 @@
   "version": "1.22.0",
   "description": "Open source tooling and scoring framework to measure how well services work for AI agents.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netlify/axis.git"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "axis": "./dist/cli.js"
+    "axis": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && npm run build:report-ui",
@@ -24,6 +28,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/ test/",
     "lint:fix": "eslint --fix src/ test/",
+    "knip": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepublishOnly": "rm -rf dist && npm run build",
@@ -71,7 +76,9 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^14.0.0",
     "husky": "^9.1.7",
+    "knip": "^6.56.2",
     "lint-staged": "^16.4.0",
     "marked": "^18.0.3",
     "prettier": "^3.8.3",

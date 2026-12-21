@@ -38,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read # needed by actions/checkout
+      id-token: write # needed by npm publish: OIDC exchange for trusted publishing
     needs: create-release
     if: ${{ needs.create-release.outputs.release_created }}
     steps:
@@ -65,9 +66,5 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # TODO: re-enable `--provenance` (and `id-token: write` permission above) once the repo is public.
-      # npm provenance verification rejects private source repos.
       - name: Publish package
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
