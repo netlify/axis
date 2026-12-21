@@ -21,14 +21,19 @@ jobs:
     steps:
       # No step needs authenticated git, so don't leave the token in the
       # checkout for npm lifecycle scripts and the test suite to reach.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-          cache: npm
+          package-manager-cache: false
+
+      # Node 24 bundles npm 11. Corepack swaps in the npm that package.json's
+      # packageManager field pins, after checking its hash.
+      - name: Use the pinned npm
+        run: corepack enable npm
 
       - name: Install dependencies
         run: npm ci --no-audit
@@ -41,3 +46,24 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+
+  knip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Use the pinned npm
+        run: corepack enable npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit
+
+      - name: Run knip
+        run: npm run knip

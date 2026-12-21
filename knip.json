@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "axis.config.ts",
+        "scenarios/*.ts",
+        "src/report-ui/astro.config.mjs",
+        "src/report-ui/src/pages/**/*.astro!",
+        "test/e2e/adapters/custom/echo-adapter.ts"
+      ]
+    },
+    "src/docs-site": {}
+  },
+  "rules": {
+    "exports": "warn",
+    "types": "warn"
+  }
+}
