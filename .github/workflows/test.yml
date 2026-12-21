@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-          cache: npm
+          package-manager-cache: false
 
       # Node 24 bundles npm 11. Corepack swaps in the npm that package.json's
       # packageManager field pins, after checking its hash.
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-          cache: npm
+          package-manager-cache: false
 
       - name: Use the pinned npm
         run: corepack enable npm
