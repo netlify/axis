@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.1](https://github.com/netlify/axis/compare/v1.22.0...v1.22.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* harden actions, npm, knip ([#78](https://github.com/netlify/axis/issues/78)) ([9b0c268](https://github.com/netlify/axis/commit/9b0c26874deb2f210c57733335c1cb239b02ba0e))
+
 ## [1.22.0](https://github.com/netlify/axis/compare/v1.21.0...v1.22.0) (2026-11-18)
 
 
